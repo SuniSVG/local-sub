@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SITE_NAME } from '@/lib/site';
+import ChoDevBadge from '@/components/seo/ChoDevBadge';
 
 const faqs = [
   {
@@ -112,6 +113,9 @@ export default function SeoContent() {
             Về trang chủ
           </Link>
         </p>
+        <div className="mt-4">
+          <ChoDevBadge />
+        </div>
       </div>
     </div>
   );
