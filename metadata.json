@@ -1,0 +1,6 @@
+{
+  "name": "LocalSub Studio",
+  "description": "Trình tạo và dịch phụ đề video hoàn toàn trong trình duyệt với Whisper (Transformers.js) và kiến trúc bộ dịch cắm rời.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

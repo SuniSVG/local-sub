@@ -1,0 +1,43 @@
+# Cấu hình deploy Netlify cho LocalSub Studio (static export của Next.js).
+# Kéo-thả thư mục `out/` hoặc kết nối Git đều dùng được.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  # Next.js 15 yêu cầu Node >= 18.18; dùng 22 LTS để ổn định.
+  NODE_VERSION = "22"
+  # Không cần API key nào: ứng dụng không gọi máy chủ riêng.
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Header bảo mật cơ bản cho mọi trang
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), geolocation=(), payment=()"
+
+# File JS/CSS của Next có hash trong tên nên cache lâu dài
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Font và ảnh tĩnh
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# HTML luôn kiểm tra lại để nhận bản build mới
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
